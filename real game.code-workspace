@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"name": "PF-Project",
+			"path": "../../PF-Project"
+		},
+		{
+			"name": "PF-Project",
+			"path": "PF-Project"
+		}
+	],
+	"settings": {}
+}

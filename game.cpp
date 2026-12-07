@@ -26,8 +26,17 @@ using namespace std;
 int score = 0;
 
 // declaring the initial condition for movement of the car
-bool movingLeft = true;
-bool movingup = true;
+bool movingleft2x=true;
+bool movingleft3x=true;
+bool movingleft4x=true;
+bool movingleft5x=true;
+
+/// /moving up
+
+bool movingup6x = true;
+bool movingup7x = true;
+bool movingup8x = true;
+
 
 
 //  You do NOT need to change this function.
@@ -218,62 +227,187 @@ void drawCar() {
 
 // use and function so the car all went away from screen so there is delay or make game intresting
 void moveDemoCar() {
-    if (movingLeft) {
+
+ if (movingleft2x) {
         car2x -= 10;
+    if(car2x< 10  ){
+        movingleft2x = false;
+
+    }}
+
+if(movingleft3x){
         car3x -=11;
-        car4x-=12;
-        car5x-=13;             // if moving left then speed of there is defin
-        if (car2x< 50&& car3x<50 && car4x<50 && car5x<50) {
-            movingLeft = false; // limitation for the moving left and it make bool false
-        }
-    } else {
-        car2x+= 10;
-        car3x+=12;
-        car4x+=12;
-        car5x+=13;
-                     // if move right there speed
-        if (car2x > 650 || car3x>650 ||car4x>650  ||car5x>650) {
-            movingLeft = true;  // limitation of there moving right which make the bool true
-        }
+    if(car3x< 10){
+        movingleft3x = false;
+    }
     }
 
-    if (movingup) {
-        car6y += 10;
-        car7y +=11;
-        car8y+=12;
-                  // if moving left then speed of there is defin
-        if (car6y>770|| car7y>770|| car8y>770) {
-            movingup= false; // limitation for the moving left and it make bool false
-        }
-    } else {
-        car6y -= 10;
-        car7y-=11;
-        car8y-=12;
-        
-                     // if move right there speed
-        if (car6y <30|| car7y<30 ||car8y<30  ) {
-            movingup= true;  // limitation of there moving right which make the bool true
-        }
+ if(movingleft4x){
+        car4x-=12;
+       if(car4x< 10){
+        movingleft4x = false;
+       }
     }
+   if(movingleft5x){
+        car5x-=13; 
+       if(car5x< 10){
+        movingleft5x = false;
+    }}
+
+//============================================================================================
+     // if moving left then speed of there is defin
+        
+        // limitation for the moving left and it make bool false
+      
+        //=======================================================
+ if (movingleft2x == false){
+
+        car2x+= 10;
+       if(car2x > 650){
+        movingleft2x = true;
+    }}
+
+
+ if(movingleft3x == false){
+
+        car3x+=12;
+       if(car3x>650 ){
+        movingleft3x = true;
+       }
+    }
+
+ if(movingleft4x == false){
+     car4x+=12;
+       if(car4x>650){
+      movingleft4x = true;}
+    }
+
+if(movingleft5x == false){
+
+        car5x+=13;
+        if(car5x>650){
+            movingleft5x = true;
+    }}
+      // if move right there speed
+         // limitation of there moving right which make the bool true
+
+
+  ///====================================================================================
+  //===================================================================================
+  //====================================================================moving up
+
+
+if (movingup6x) {
+        car6y += 10;
+      if(car6y>795){
+        movingup6x = false;
+      }}
+
+if(movingup7x){
+        car7y +=11;
+    if(car7y>795){
+        movingup7x = false;
+    }  }
+
+      
+    
+if(movingup8x){ 
+    car8y+=12;
+     if(car8y>795){
+     movingup8x = false;}
 }
 
-//=================================negative points
+
+
+
+
+                  // if moving left then speed of there is defin
+       
+            // limitation for the moving left and it make bool false
+ 
+ //======================================================================
+ 
+ if(movingup6x == false){
+        car6y -= 10;
+    if(car6y <20){
+        movingup6x = true;}
+    }
+
+
+ if(movingup7x == false ){   
+        car7y-=11;
+    if(car7y<20){
+        movingup7x = true;}
+    }
+
+
+if(movingup8x == false){  
+        car8y-=12;
+      if(car8y<20  ){
+        movingup8x = true;  }
+}}
+        
+                     // if move right there speed
+        
+            // limitation of there moving right which make the bool true
+ 
+//========================================================negative points
 void collapse(){
-if (abs(carX-car2x)<20 && abs(carY-car2y)<20){score=score -5;}
+if (abs(carX-car2x)<20 && abs(carY-car2y)<20){score=score -5; 
+   if(movingleft2x==true){ movingleft2x=false;}
+   else{movingleft2x=true;}
+    }
 
- if (abs(carX-car3x)<20 && abs(carY-car3y)<20){score=score -5;}
 
-if (abs(carX-car4x)<20 && abs(carY-car4y)<20){score=score -5;}
 
-if (abs(carX-car2x)<50 && abs(carY-car5y)<20){score=score -5;}
+ if (abs(carX-car3x)<20 && abs(carY-car3y)<20){score=score -5;
+    if(movingleft3x==true){ movingleft3x=false;}
+   else{movingleft3x=true;}
+    }
 
-if (abs(carX-car2x)<50 && abs(carY-car5y)<20){score=score -5;}
 
-if (abs(carX-car6x)<20 && abs(carY-car6y)<20){score=score -5;}
 
-if (abs(carX-car7x)<20 && abs(carY-car7y)<20){score=score -5;}
 
-if (abs(carX-car8x)<20 && abs(carY-car8y)<20){score=score -5;}
+if (abs(carX-car4x)<20 && abs(carY-car4y)<20){score=score -5;
+    if(movingleft4x==true){ movingleft4x=false;}
+   else{movingleft4x=true;}
+    }
+
+
+
+if (abs(carX-car5x)<50 && abs(carY-car5y)<20){score=score -5;
+    if(movingleft5x==true){ movingleft5x=false;}
+   else{movingleft5x=true;}
+    }
+
+
+
+
+
+if (abs(carX-car6x)<20 && abs(carY-car6y)<20){score=score -5;
+
+   if(movingup6x==true){ movingup6x=false;}
+   else{movingup6x=true;}
+    }
+
+
+
+if (abs(carX-car7x)<20 && abs(carY-car7y)<20){score=score -5;
+    if(movingup7x==true){ movingup7x=false;}
+   else{movingup7x=true;}
+    }
+
+
+
+if (abs(carX-car8x)<20 && abs(carY-car8y)<20){score=score -5;
+
+    if(movingup8x==true){ movingup8x=false;}
+   else{movingup8x=true;}
+    }
+
+
+
+////by this our car will reverse after hitting
 
 
 
@@ -767,3 +901,4 @@ system("pkill mpg123");
 ////cheak
 /////dddd
 //// so to day eu attach to git 2026
+////903====================
