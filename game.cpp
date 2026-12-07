@@ -20,8 +20,12 @@
 
 using namespace std;
 
- 
 
+int color;
+bool game=false;
+bool gameend =false;
+
+ 
 // The playes initial score
 int score = 0;
 
@@ -66,6 +70,7 @@ int psx=0;                  //  ps= passenger  x=valu no (2x,3x)
 int ps2x=0;
 int ps3x =0;
 int ps4x = 0;
+int ps5x=0;
 
 
 
@@ -82,6 +87,9 @@ int person3y=400;
 int person4x=278;
 int person4y=376;
 
+int person5x=100;
+int person5y=110;
+
  int dropx=120;
  int dropy=120;
 
@@ -91,12 +99,13 @@ int person4y=376;
  bool hit2x=false;
  bool hit3x = false;
   bool hit4x = false;
-
+bool hit5x = false;
 
  bool pick1=false;     //picking
 bool pick2= false;
 bool pick3=false;
  bool pick4=false;
+ bool pick5= false;
 
 
 
@@ -141,8 +150,11 @@ DrawSquare(340,100,80,colors[DARK_GOLDEN_ROD]);
 
 void drawCar() {
     //main car 1=====================
-    
-    DrawSquare(carX, carY,30,  colors[RED]);///main body
+    if(color==1){
+    DrawSquare(carX, carY,30,  colors[RED]);}
+    if(color==2){
+    DrawSquare(carX, carY,30,  colors[YELLOW]);}
+    ///main body
 
     DrawSquare(carX+8,carY+15,15,colors[BLACK]);//roof
 
@@ -353,14 +365,14 @@ if(movingup8x == false){
  
 //========================================================negative points
 void collapse(){
-if (abs(carX-car2x)<20 && abs(carY-car2y)<20){score=score -5; 
+if (abs(carX-car2x)<30 && abs(carY-car2y)<30){score=score -5; 
    if(movingleft2x==true){ movingleft2x=false;}
    else{movingleft2x=true;}
     }
 
 
 
- if (abs(carX-car3x)<20 && abs(carY-car3y)<20){score=score -5;
+ if (abs(carX-car3x)<30 && abs(carY-car3y)<30){score=score -5;
     if(movingleft3x==true){ movingleft3x=false;}
    else{movingleft3x=true;}
     }
@@ -368,14 +380,14 @@ if (abs(carX-car2x)<20 && abs(carY-car2y)<20){score=score -5;
 
 
 
-if (abs(carX-car4x)<20 && abs(carY-car4y)<20){score=score -5;
+if (abs(carX-car4x)<30 && abs(carY-car4y)<30){score=score -5;
     if(movingleft4x==true){ movingleft4x=false;}
    else{movingleft4x=true;}
     }
 
 
 
-if (abs(carX-car5x)<50 && abs(carY-car5y)<20){score=score -5;
+if (abs(carX-car5x)<30 && abs(carY-car5y)<30){score=score -5;
     if(movingleft5x==true){ movingleft5x=false;}
    else{movingleft5x=true;}
     }
@@ -384,7 +396,7 @@ if (abs(carX-car5x)<50 && abs(carY-car5y)<20){score=score -5;
 
 
 
-if (abs(carX-car6x)<20 && abs(carY-car6y)<20){score=score -5;
+if (abs(carX-car6x)<30 && abs(carY-car6y)<30){score=score -5;
 
    if(movingup6x==true){ movingup6x=false;}
    else{movingup6x=true;}
@@ -392,14 +404,14 @@ if (abs(carX-car6x)<20 && abs(carY-car6y)<20){score=score -5;
 
 
 
-if (abs(carX-car7x)<20 && abs(carY-car7y)<20){score=score -5;
+if (abs(carX-car7x)<30 && abs(carY-car7y)<30){score=score -5;
     if(movingup7x==true){ movingup7x=false;}
    else{movingup7x=true;}
     }
 
 
 
-if (abs(carX-car8x)<20 && abs(carY-car8y)<20){score=score -5;
+if (abs(carX-car8x)<30 && abs(carY-car8y)<30){score=score -5;
 
     if(movingup8x==true){ movingup8x=false;}
    else{movingup8x=true;}
@@ -418,6 +430,7 @@ if (abs(carX-car8x)<20 && abs(carY-car8y)<20){score=score -5;
 
 
 if(abs(carX-personx)<25 && abs(carY-persony)<25){psx++; hitx= true;
+    hit2x= false;   hit3x= false;   hit4x=false;
 if(psx==1){score= score -10;}
 }
 
@@ -425,7 +438,7 @@ if(psx==1){score= score -10;}
 //=======================================================================2
 
 
-  if(abs(carX-person2x)<25 && abs(carY-person2y)<25){ps2x++; hit2x= true;   hit3x= false;   hit4x=false;
+  if(abs(carX-person2x)<25 && abs(carY-person2y)<25){ps2x++; hit2x= true;  hitx=false; hit3x= false;   hit4x=false;
 if(ps2x==1){score= score -10;    }
 }
 
@@ -433,14 +446,20 @@ if(ps2x==1){score= score -10;    }
 //==============================================================================3
 
  if(abs(carX-person3x)<25 && abs(carY-person3y)<25){ps3x++; hit3x= true;   hit4x=false; hit2x=false;
+      hitx=false; 
 if(ps3x==1){score= score -10;    }
 }
 
 //==================================================================================4
 
-if(abs(carX-person4x)<25 && abs(carY-person4y)<25){ps4x++; hit4x= true;  hit3x=false;  hit2x=false;
+if(abs(carX-person4x)<25 && abs(carY-person4y)<25){ps4x++; hit4x= true;  hit3x=false;  hit2x=false; hitx=false;
 if(ps4x==1){score= score -10;    }
 }
+
+if(abs(carX-person5x)<25 && abs(carY-person5y)<25){ps5x++; hit5x= true;  hit3x=false;  hit2x=false; hitx=false;hit4x=false;
+if(ps5x==1){score= score -10;    }
+}
+
 
 
 
@@ -466,21 +485,55 @@ void GameDisplay() {
 
     // --- Set background color (Red, Green, Blue, Alpha) ---
     // All values are between 0.0 (dark) and 1.0 (bright).
-    // Currently set to solid black.
-    glClearColor(0.2, 0.2, 0.2, 1.0);
+    // // Currently set to solid black.
+    // glClearColor(0.2, 0.2, 0.2, 1.0);
+    // glClear(GL_COLOR_BUFFER_BIT);   // apply the background col
+
+// glClearColor(0.2, 0.2,0.2, 1.0);
+//     glClear(GL_COLOR_BUFFER_BIT);   // apply the background color
+
+
+
+
+
+//=======================================================================start
+ if(game==false){
+  
+glClearColor(0.7, 0.7,0.7, 1.0);
     glClear(GL_COLOR_BUFFER_BIT);   // apply the background color
 
     
+      DrawString(500, 650,"   WELCOME TO MY GAME",colors[BLACK]);
 
+      DrawString(500,625,"   ENTER YOUR NAME ",colors[BLACK]);
+     
+      DrawString(500,600,"  PRESS 'R'FOR RED AND 'Y' FOR YELLOW",colors[BLACK]);
+     DrawString(500,575,"   PRESS A TO START THE GAME",colors[BLACK]);
    
-    // Display the player's score in the top-left area
+    
+     glutSwapBuffers();
+     
+   
+ }
+ //========================================================================================game
+
+ if(game && gameend==false){
+    glClearColor(0.2, 0.2,0.2, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+  
+      DrawString(700,750,"  EVERY THING SEEM  IMPOSSIBLE",colors[BLACK]);
+     DrawString(700,700,"  UNTIL IT DONE ! ",colors[BLACK]);
+   
+    
+    
     DrawString(10, 800, "Score = " + Num2Str(score), colors[MISTY_ROSE]);
     object();
   DrawString(180,135,"QUETTA HOTEL",colors[DARK_BLUE]);
  DrawSquare(500,500,200,colors[BLUE_VIOLET]);
     DrawString(500+50,500+50,"IST",colors[DARK_RED]);
-
-
+    
+//  if(game){
+     
     // A triangle: three corner points, then a color
     // DrawTriangle(300, 450,   // vertex 1 (x1, y1)
     //              340, 450,   // vertex 2 (x2, y2)
@@ -511,6 +564,15 @@ void GameDisplay() {
     drawCar();
 
     //=============================================pessenger
+
+
+//=================================person 5
+    if(pick5==false  && hit5x==false){
+    DrawCircle(person5x,person5y,15,colors[BLUE]);
+
+    DrawString(person5x +4,person5y+4,"P5",colors[BLACK]);
+    ps5x=0;
+}
 //=======================================================================2
 
     if(pick2==false  && hit2x==false){
@@ -555,7 +617,7 @@ if(pick4==false  && hit4x==false){
 
 
 //======================================================================drop point
-    if(pick1==true || pick2==true || pick3==true ||pick4==true){
+    if(pick1==true || pick2==true || pick3==true ||pick4==true || pick5==true){
 
         DrawSquare(dropx,dropy,34,colors[GREEN]);
         DrawString(dropx +8,dropy +8,"D",colors[BLACK]);
@@ -563,14 +625,33 @@ if(pick4==false  && hit4x==false){
     
     //===================================================\\\\\==============negetive point
     collapse();
+     glutSwapBuffers();}
+
+
+
+
+     //=========================================================================end
+     if(gameend){
+
+glClearColor(0.2, 0.2,0.2, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+     DrawString(600, 600, "Score = " + Num2Str(score), colors[WHITE]);
+     
+
+    DrawString(600, 650, " thanx for playing the game", colors[WHITE]);
+     
+
+
+         glutSwapBuffers();
+
+     }
 
 //==============================================CREATIVITY
-    DrawString(700,750,"  EVERY THING SEEM  IMPOSSIBLE",colors[BLACK]);
-     DrawString(700,700,"  UNTIL IT DONE ! ",colors[BLACK]);
    
-    // Show everything on screen (do not remove this line)
-    glutSwapBuffers();
 }
+
+
 
 
 // ============================================================
@@ -615,9 +696,15 @@ void PrintableKeys(unsigned char key, int x, int y) {
     
 
     // Press Escape (ASCII 27) to close the game
+    if(key=='q'|| key=='Q'){gameend=true;}
     if (key == 27) {
         exit(0);
     }
+    if(key=='a'|| key =='A'){game=true;}
+
+  if(key=='r' || key =='R'){color++;}
+  if(key=='y'|| key=='Y'){color=2;}
+
 
     // Press 'b' or 'B' to place a bomb (placeholder – add your logic here)
     if (key == 'b' || key == 'B') {
@@ -632,13 +719,14 @@ void PrintableKeys(unsigned char key, int x, int y) {
      
     if ( key=' '){
     //1 st person================================================person1
-        if(abs( carX-personx)<48 && abs(carY-persony)<48) {
+        if(abs( carX-personx)<55 && abs(carY-persony)<55) {
             pick1=true;}
         
  
 
-   else if(  pick1 &&  abs(carX-dropx)<28 && abs(carY-dropy)<28){ 
+   else if(  pick1 &&  abs(carX-dropx)<30 && abs(carY-dropy)<30){ 
         pick1 = false;
+         
         
        hitx=false;
         score=score+5;
@@ -655,12 +743,12 @@ void PrintableKeys(unsigned char key, int x, int y) {
 //===========================================================================person2
  if ( key=' '){
     
-        if(abs( carX-person2x)<48 && abs(carY-person2y)<48) {
+        if(abs( carX-person2x)<55 && abs(carY-person2y)<55) {
             pick2=true;}
         
  
 
-   else if(  pick2 &&  abs(carX-dropx)<28 && abs(carY-dropy)<28){ 
+   else if(  pick2 &&  abs(carX-dropx)<30 && abs(carY-dropy)<30){ 
         pick2 = false;
         
 
@@ -677,12 +765,12 @@ void PrintableKeys(unsigned char key, int x, int y) {
    }//==================================================================person3
    if ( key=' '){
     //
-        if(abs( carX-person3x)<48 && abs(carY-person3y)<48) {
+        if(abs( carX-person3x)<55 && abs(carY-person3y)<55) {
             pick3=true;}
         
  
 
-   else if(  pick3 &&  abs(carX-dropx)<28 && abs(carY-dropy)<28){ 
+   else if(  pick3 &&  abs(carX-dropx)<30 && abs(carY-dropy)<30){ 
         pick3 = false;
         hitx= false;
          
@@ -696,12 +784,12 @@ void PrintableKeys(unsigned char key, int x, int y) {
   //=====================================================================person4
   if ( key=' '){
     //
-        if(abs( carX-person4x)<48 && abs(carY-person4y)<48) {
+        if(abs( carX-person4x)<55 && abs(carY-person4y)<55) {
             pick4 =true;}
         
  
 
-   else if(  pick4 &&  abs(carX-dropx)<28 && abs(carY-dropy)<28){ 
+   else if(  pick4 &&  abs(carX-dropx)<30 && abs(carY-dropy)<30){ 
         pick4 = false;
         hitx= false;
 
@@ -712,6 +800,29 @@ void PrintableKeys(unsigned char key, int x, int y) {
  person4y= rand()% 700;
   dropx= rand()% 650;
   dropy=rand()% 700;    }}
+
+
+ /// /====================================================================person5x
+
+if ( key=' '){
+    //
+        if(abs( carX-person5x)<55 && abs(carY-person5y)<55) {
+            pick5 =true;}
+        
+ 
+
+   else if(  pick5 &&  abs(carX-dropx)<30 && abs(carY-dropy)<30){ 
+        pick5 = false;
+        hitx= false;
+
+        score=score+5;
+    
+
+     person5x=rand()%650;
+ person5y= rand()% 700;
+  dropx= rand()% 650;
+  dropy=rand()% 700;    }}
+
 
     glutPostRedisplay();    // redraw the screen after the key press
 
@@ -902,3 +1013,5 @@ system("pkill mpg123");
 /////dddd
 //// so to day eu attach to git 2026
 ////903====================
+///===========================================
+///1016  monday dec
