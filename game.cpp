@@ -766,3 +766,4 @@ system("pkill mpg123");
 //===================
 ////cheak
 /////dddd
+//// so to day eu attach to git 2026
