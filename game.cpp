@@ -22,6 +22,7 @@ using namespace std;
 
 
 string color;
+
 bool game=false;
 bool gameend =false;
 
@@ -624,7 +625,7 @@ if(pick4==false  && hit4x==false){
         DrawSquare(dropx,dropy,34,colors[GREEN]);
         DrawString(dropx +8,dropy +8,"D",colors[BLACK]);
     }
-    
+   
     //===================================================\\\\\==============negetive point
     collapse();
      glutSwapBuffers();}
@@ -633,7 +634,9 @@ if(pick4==false  && hit4x==false){
 
 
      //=========================================================================end
-     if(gameend){
+
+     
+     if(gameend && game ){
 
 glClearColor(0.2, 0.2,0.2, 1.0);
     glClear(GL_COLOR_BUFFER_BIT);
