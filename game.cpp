@@ -21,7 +21,7 @@
 using namespace std;
 
 
-int color;
+string color;
 bool game=false;
 bool gameend =false;
 
@@ -150,9 +150,9 @@ DrawSquare(340,100,80,colors[DARK_GOLDEN_ROD]);
 
 void drawCar() {
     //main car 1=====================
-    if(color==1){
+    if(color=="red"){
     DrawSquare(carX, carY,30,  colors[RED]);}
-    if(color==2){
+    if(color=="yellow"){
     DrawSquare(carX, carY,30,  colors[YELLOW]);}
     ///main body
 
@@ -520,19 +520,19 @@ glClearColor(0.7, 0.7,0.7, 1.0);
  if(game && gameend==false){
     glClearColor(0.2, 0.2,0.2, 1.0);
     glClear(GL_COLOR_BUFFER_BIT);
-  
-      DrawString(700,750,"  EVERY THING SEEM  IMPOSSIBLE",colors[BLACK]);
-     DrawString(700,700,"  UNTIL IT DONE ! ",colors[BLACK]);
+ 
    
     
     
     DrawString(10, 800, "Score = " + Num2Str(score), colors[MISTY_ROSE]);
     object();
+   
   DrawString(180,135,"QUETTA HOTEL",colors[DARK_BLUE]);
  DrawSquare(500,500,200,colors[BLUE_VIOLET]);
     DrawString(500+50,500+50,"IST",colors[DARK_RED]);
+     
     
-//  if(game){
+
      
     // A triangle: three corner points, then a color
     // DrawTriangle(300, 450,   // vertex 1 (x1, y1)
@@ -549,6 +549,8 @@ glClearColor(0.7, 0.7,0.7, 1.0);
     DrawCircle(90, 770, 10, colors[RED]);
     ////BOARD AT SIDE 
     DrawSquare(670,0,900,colors[BROWN]);
+    DrawString(700,750,"  EVERY THING SEEM  IMPOSSIBLE",colors[BLACK]);
+     DrawString(700,700,"  UNTIL IT DONE ! ",colors[BLACK]);
 
 
     // // Some rounded rectangles – (x, y, width, height, color, corner_radius)
@@ -702,8 +704,8 @@ void PrintableKeys(unsigned char key, int x, int y) {
     }
     if(key=='a'|| key =='A'){game=true;}
 
-  if(key=='r' || key =='R'){color++;}
-  if(key=='y'|| key=='Y'){color=2;}
+  if(key=='r' || key =='R'){color="red";}
+  if(key=='y'|| key=='Y'){color="yellow";}
 
 
     // Press 'b' or 'B' to place a bomb (placeholder – add your logic here)
